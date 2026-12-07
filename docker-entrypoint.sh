@@ -11,9 +11,9 @@ cat <<EOF >> .env
 DB_CONNECTION=${DB_CONNECTION:-pgsql}
 DB_HOST=${DB_HOST:-db-postgres}
 DB_PORT=${DB_PORT:-5432}
-DB_DATABASE=${DB_DATABASE:-belajar}
-DB_USERNAME=${DB_USERNAME:-postgres}
-DB_PASSWORD=${DB_PASSWORD:-belajar}
+DB_DATABASE=${DB_DATABASE:-root}
+DB_USERNAME=${DB_USERNAME:-root}
+DB_PASSWORD=${DB_PASSWORD:-root}
 EOF
 
 if ! grep -q "^APP_KEY=base64:" .env; then

@@ -33,9 +33,9 @@ Aplikasi web CRUD Manajemen Buku berbasis Laravel dan PostgreSQL yang dikemas me
 ## Kredensial Login Adminer
 - **System:** PostgreSQL
 - **Server:** `db-postgres`
-- **Username:** `postgres`
-- **Password:** `belajar`
-- **Database:** `belajar`
+- **Username:** `root`
+- **Password:** `root`
+- **Database:** `root`
 
 ## Menghentikan Aplikasi
 ```bash
