@@ -4,7 +4,7 @@ Aplikasi web CRUD Manajemen Buku berbasis Laravel dan PostgreSQL yang dikemas me
 
 **Identitas Mahasiswa:**
 - Nama: Bonifasius
-- NIM: (Isi NIM kamu)
+- NIM: 100
 
 ## Prasyarat
 - Git
