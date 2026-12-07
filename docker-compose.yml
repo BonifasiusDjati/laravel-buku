@@ -1,0 +1,54 @@
+services:
+  app:
+    build: .
+    container_name: laravel-app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: "Manajemen Buku"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      DB_CONNECTION: pgsql
+      DB_HOST: db-postgres
+      DB_PORT: 5432
+      DB_DATABASE: belajar
+      DB_USERNAME: postgres
+      DB_PASSWORD: belajar
+    depends_on:
+      - db-postgres
+    networks:
+      - net-laravel
+
+  db-postgres:
+    image: postgres:16
+    container_name: db-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: belajar
+      POSTGRES_DB: belajar
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - net-laravel
+
+  adminer:
+    image: adminer
+    container_name: web-adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db-postgres
+    networks:
+      - net-laravel
+
+networks:
+  net-laravel:
+    driver: bridge
+
+volumes:
+  pgdata:
